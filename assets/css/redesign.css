@@ -256,3 +256,34 @@ fieldset.card-soft > legend + * { clear: both; }
 @media (prefers-reduced-motion: no-preference) { .cd__dot { animation: cd-pulse 1.6s ease-in-out infinite; } }
 @keyframes cd-pulse { 50% { opacity: 0.35; } }
 @media (max-width: 480px) { .cd__tile { min-width: 3.5rem; } .cd__tile strong { font-size: 1.375rem; } .cd__tiles { gap: 0.375rem; } }
+
+/* Christmas decorations (components/ChristmasDecor.vue): lights along the top edge and a little snow. Decorative only: no clicks, no text, under dialogs. */
+.xmas { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
+.xmas__lights { position: absolute; inset: 0 0 auto 0; display: flex; height: 2.125rem; }
+.xmas__unit { flex: 0 0 4rem; width: 4rem; height: 2.125rem; overflow: visible; }
+.xmas__wire { fill: none; stroke: var(--ink); stroke-width: 1.4; opacity: 0.55; }
+.xmas__cap { fill: var(--ink); opacity: 0.7; }
+.xmas__glass { stroke: var(--ink); stroke-width: 0.9; fill: var(--accent); filter: drop-shadow(0 0 3px color-mix(in srgb, var(--accent) 70%, transparent)); }
+.xmas__unit:nth-child(4n + 2) .xmas__glass { fill: var(--success); filter: drop-shadow(0 0 3px color-mix(in srgb, var(--success) 60%, transparent)); }
+.xmas__unit:nth-child(4n + 3) .xmas__glass { fill: var(--brand-cream); filter: drop-shadow(0 0 4px color-mix(in srgb, var(--brand-cream) 90%, transparent)); }
+.xmas__unit:nth-child(4n) .xmas__glass { fill: var(--brand-sky); filter: drop-shadow(0 0 3px color-mix(in srgb, var(--brand-sky) 90%, transparent)); }
+.xmas__snow { position: absolute; inset: 0; }
+.xmas__flake { position: absolute; top: -12px; width: 7px; height: 7px; border-radius: 9999px; background: var(--white); box-shadow: 0 0 3px color-mix(in srgb, var(--ink) 45%, transparent); opacity: 0.9; animation: xmas-fall 14s linear infinite; }
+.xmas__flake:nth-child(3n) { width: 5px; height: 5px; animation-duration: 18s; opacity: 0.75; }
+.xmas__flake:nth-child(4n) { width: 9px; height: 9px; animation-duration: 11s; }
+.xmas__flake:nth-child(1) { left: 3%; animation-delay: -2s; } .xmas__flake:nth-child(2) { left: 8%; animation-delay: -9s; } .xmas__flake:nth-child(3) { left: 13%; animation-delay: -5s; }
+.xmas__flake:nth-child(4) { left: 19%; animation-delay: -12s; } .xmas__flake:nth-child(5) { left: 25%; animation-delay: -7s; } .xmas__flake:nth-child(6) { left: 31%; animation-delay: -1s; }
+.xmas__flake:nth-child(7) { left: 37%; animation-delay: -10s; } .xmas__flake:nth-child(8) { left: 43%; animation-delay: -4s; } .xmas__flake:nth-child(9) { left: 49%; animation-delay: -13s; }
+.xmas__flake:nth-child(10) { left: 54%; animation-delay: -6s; } .xmas__flake:nth-child(11) { left: 59%; animation-delay: -11s; } .xmas__flake:nth-child(12) { left: 64%; animation-delay: -3s; }
+.xmas__flake:nth-child(13) { left: 69%; animation-delay: -8s; } .xmas__flake:nth-child(14) { left: 74%; animation-delay: -14s; } .xmas__flake:nth-child(15) { left: 79%; animation-delay: -5s; }
+.xmas__flake:nth-child(16) { left: 84%; animation-delay: -9s; } .xmas__flake:nth-child(17) { left: 88%; animation-delay: -2s; } .xmas__flake:nth-child(18) { left: 92%; animation-delay: -12s; }
+.xmas__flake:nth-child(19) { left: 95%; animation-delay: -7s; } .xmas__flake:nth-child(20) { left: 98%; animation-delay: -4s; } .xmas__flake:nth-child(21) { left: 16%; animation-delay: -15s; } .xmas__flake:nth-child(22) { left: 61%; animation-delay: -16s; }
+@keyframes xmas-fall { 0% { transform: translate3d(0, -4vh, 0); } 50% { transform: translate3d(14px, 52vh, 0); } 100% { transform: translate3d(-8px, 108vh, 0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .xmas__glass { animation: xmas-glow 2.6s ease-in-out infinite; }
+  .xmas__unit:nth-child(3n + 1) .xmas__glass { animation-delay: -0.9s; }
+  .xmas__unit:nth-child(3n + 2) .xmas__glass { animation-delay: -1.7s; }
+}
+@keyframes xmas-glow { 50% { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .xmas__snow { display: none; } }
+@media (max-width: 640px) { .xmas__lights, .xmas__unit { height: 1.625rem; } .xmas__unit { flex-basis: 3rem; width: 3rem; } }

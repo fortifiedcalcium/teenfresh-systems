@@ -23,7 +23,7 @@ export default defineConfig({
       command: `npx nuxt dev --port ${PORT}`,
       port: PORT,
       reuseExistingServer: !process.env.CI,
-      env: { VITE_SUPABASE_URL: "http://localhost:54321", VITE_SUPABASE_ANON_KEY: "test-anon-key" },
+      env: { VITE_SUPABASE_URL: "http://localhost:54321", VITE_SUPABASE_ANON_KEY: "test-anon-key", VITE_CHRISTMAS: "false" },   // no seasonal decorations over the pictures
     },
     {
       // The fake Supabase the SERVER talks to while rendering (the browser tests mock the network inside the browser instead).

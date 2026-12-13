@@ -16,6 +16,7 @@ useHead(() => ({ title: `${titleFor(route.path)} · Teenfresh Events` }));
     <NuxtLayout v-else>
       <NuxtPage />
     </NuxtLayout>
+    <ChristmasDecor />
     <ToastHost />
     <LiveRegions />
   </div>
