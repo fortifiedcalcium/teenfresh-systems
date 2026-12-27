@@ -38,7 +38,7 @@ const nameOf = (l) => `${l.title}${l.variation ? `, ${l.variation.name}` : ""}`;
         <ul class="divide-y divide-brand-sky">
           <li v-for="l in lines" :key="l.key" class="flex flex-wrap items-center gap-3 py-3 first:pt-0 last:pb-0">
             <LineThumb :p="l" />
-            <div class="min-w-0 flex-1">
+            <div class="min-w-[10rem] flex-1">   <!-- a floor, so on a phone the quantity and Remove go to their own row instead of squeezing the name -->
               <p class="text-sm text-ink-muted">{{ l.artist }}</p>
               <h2 class="break-words text-base font-bold">{{ l.title }}</h2>
               <p v-if="l.stock === 0" class="text-sm font-bold text-danger">Sold out</p>

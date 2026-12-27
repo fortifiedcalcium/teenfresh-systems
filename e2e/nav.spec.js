@@ -7,7 +7,7 @@ test("desktop: the account menu holds the personal links, opens by keyboard, clo
   await as("admin"); await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/shop"); await ready(page);
   const nav = page.getByRole("navigation", { name: "Main", exact: true });
-  for (const name of ["Events", "Shop", "Cart"]) await expect(nav.getByRole("link", { name, exact: true })).toBeVisible();
+  for (const name of ["Events", "Shop", "Services", "Cart"]) await expect(nav.getByRole("link", { name, exact: true })).toBeVisible();
   for (const name of ["My orders", "My registrations", "Admin", "Sign out"]) await expect(nav.getByText(name, { exact: true })).toHaveCount(0);   // none of them sit in the bar itself
   const height = await nav.evaluate((n) => Math.round(n.getBoundingClientRect().height));
   expect(height, "a slim single row").toBeLessThan(80);
@@ -31,7 +31,7 @@ test("phone: the bottom bar has 44px targets, a visible focus ring, no sideways 
   const bar = page.getByRole("navigation", { name: "Main (bottom bar)" });
   await expect(bar).toBeVisible();
   const items = bar.locator("a, button");
-  expect(await items.count()).toBe(4);                                          // Events, Shop, Cart, Account
+  expect(await items.count()).toBe(5);                                          // Events, Shop, Services, Cart, Account
   const sizes = await items.evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
   for (const [w, h] of sizes) { expect(w).toBeGreaterThanOrEqual(44); expect(h).toBeGreaterThanOrEqual(44); }
   await page.keyboard.press("Tab");                                             // focus rings: the first item reached by keyboard in the bar
@@ -53,3 +53,15 @@ test("signed-out phone: the bar offers Sign in, and the top bar has Sign in and 
   await expect(page.getByRole("navigation", { name: "Main (bottom bar)" }).getByRole("link", { name: "Sign in" })).toBeVisible();
   const v = await scan(page); expect(v, formatViolations(v)).toEqual([]);
 });
+
+for (const width of [768, 900, 1024]) {
+  test(`tablet and small desktop (${width}px): the menu is one row, with the logo at its full shape`, async ({ page, as }) => {
+    await as(null); await page.setViewportSize({ width, height: 800 });
+    await page.goto("/services"); await ready(page);
+    const nav = page.getByRole("navigation", { name: "Main", exact: true });
+    const r = await nav.evaluate((n) => { const i = n.querySelector("img"); return { height: n.getBoundingClientRect().height, logo: i.getBoundingClientRect().width / i.getBoundingClientRect().height, over: document.documentElement.scrollWidth - innerWidth, spill: n.scrollWidth - n.clientWidth }; });
+    expect(r.height).toBeLessThan(72);                                          // a wrapped label makes the bar 78px tall
+    expect(r.logo).toBeGreaterThan(4);                                          // 1000 x 213 px
+    expect(r.over).toBeLessThanOrEqual(0); expect(r.spill).toBeLessThanOrEqual(0);
+  });
+}

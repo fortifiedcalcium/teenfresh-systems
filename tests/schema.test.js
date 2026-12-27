@@ -109,6 +109,8 @@ beforeAll(async () => {
   await db.exec(read("035_product_stock.sql"));
   await db.exec(read("036_preorder_period.sql"));
   await db.exec(read("037_home_hero_text.sql"));
+  await db.exec(read("039_service_prices.sql"));
+  await db.exec(read("039_service_prices.sql"));   // safe to run twice
   for (const k of ["alice", "bob", "carol", "dave", "erin", "frank", "gina", "hank", "ivy", "jack", "kim", "lee", "max", "ned"]) await mkUser(k);
   await mkUser("admin", true);
 });
@@ -1394,6 +1396,33 @@ describe("home banner settings (migration 034)", () => {
     await db.query("update public.home_settings set featured_event_id = $1 where id", [e.id]);
     await db.query("delete from events where id = $1", [e.id]);
     expect((await row("select featured_event_id from public.home_settings")).featured_event_id).toBeNull();
+  });
+});
+
+describe("the price list (migration 039)", () => {
+  const priced = `packages = '[{"name":"A","price":3500}]', add_ons = '[{"name":"B","price":800}]'`;
+  const seen = async (who) => { await asUser(who); return (await db.query("select published from public.service_settings")).rows.length; };
+  it("starts hidden: only an admin can read it, and only an admin can change it", async () => {
+    expect(await seen(null)).toBe(0); expect(await seen("alice")).toBe(0); expect(await seen("admin")).toBe(1);
+    await asUser("alice");
+    await db.query("update public.service_settings set not_included = 'hacked' where id");
+    expect((await row("select not_included from public.service_settings")).not_included).not.toBe("hacked");
+  });
+  it("cannot be published while a package or an add-on has no price, or with no packages", async () => {
+    await asUser("admin");
+    for (const set of ["published = true", `published = true, packages = '[]', add_ons = '[]'`, `published = true, packages = '[{"name":"A","price":3500}]'`, `published = true, packages = '[{"name":"A","price":0}]', add_ons = '[]'`, `published = true, packages = '[{"name":"A","price":"3500"}]', add_ons = '[]'`, `published = true, packages = '[{"name":"A"}]', add_ons = '[]'`])
+      await expect(db.query(`update public.service_settings set ${set} where id`), set).rejects.toThrow(/service_prices_complete/);
+  });
+  it("once published, everyone can read it but still only an admin can change it; hiding it works too", async () => {
+    await asUser("admin");
+    await db.query(`update public.service_settings set published = true, ${priced} where id`);
+    expect(await seen(null)).toBe(1); expect(await seen("alice")).toBe(1);
+    await db.query("update public.service_settings set published = false where id");      // alice: changes nothing
+    expect(await seen(null)).toBe(1);
+    await expect(db.query("insert into public.service_settings (id) values (true)")).rejects.toThrow();
+    await asUser("admin");
+    await db.query("update public.service_settings set published = false where id");
+    expect(await seen(null)).toBe(0);
   });
 });
 

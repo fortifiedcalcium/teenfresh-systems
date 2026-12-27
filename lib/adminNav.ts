@@ -7,7 +7,7 @@ export const matchers = {
   search: (p) => p.startsWith("/admin/attendees"),
   scan: (p) => p.startsWith("/admin/scanner"),
   history: (p) => p.startsWith("/admin/tracker"),
-  profile: (p) => ["/admin/profile", "/admin/events", "/admin/home", "/admin/products", "/admin/orders", "/admin/order-emails", "/admin/payments", "/admin/emails", "/admin/email", "/admin/users", "/admin/changelog"].some((x) => p === x || p.startsWith(x + "/")),
+  profile: (p) => ["/admin/profile", "/admin/events", "/admin/home", "/admin/services", "/admin/products", "/admin/orders", "/admin/order-emails", "/admin/payments", "/admin/emails", "/admin/email", "/admin/users", "/admin/changelog"].some((x) => p === x || p.startsWith(x + "/")),
 };
 
 export const TABS: { key: string; label: string; to: string; icon: any; fab?: boolean }[] = [
@@ -22,7 +22,7 @@ export const TABS: { key: string; label: string; to: string; icon: any; fab?: bo
  *  `to` is the group's first page. `shop` groups are left out when the shop is off. */
 export const GROUPS: { key: string; label: string; icon: any; end?: boolean; badge?: string; shop?: boolean; pages: [string, string][] }[] = [
   { key: "dashboard", label: "Dashboard", icon: IconDashboard, end: true, pages: [["/admin", "Dashboard"]] },
-  { key: "events", label: "Events", icon: IconCalendar, pages: [["/admin/events", "Events"], ["/admin/home", "Home page"]] },
+  { key: "events", label: "Events", icon: IconCalendar, pages: [["/admin/events", "Events"], ["/admin/home", "Home page"], ["/admin/services", "Price list"]] },
   { key: "shop", label: "Shop", icon: IconBag, shop: true, pages: [["/admin/products", "Products"], ["/admin/orders", "Orders"]] },
   { key: "payments", label: "Payments", icon: IconWallet, badge: "pending", pages: [["/admin/payments", "Payments"]] },
   { key: "attendees", label: "Attendees", icon: IconUsers, pages: [["/admin/attendees", "Attendees"], ["/admin/tracker", "Attendance"], ["/admin/scanner", "QR Scanner"]] },
@@ -36,7 +36,7 @@ export const isGroupActive = (g, pathname) => inGroup(g, pathname);
 
 /** Page titles for the mobile top bar, and where its back button goes. */
 export const TITLES = [
-  ["/admin/profile", "Profile"], ["/admin/events", "Events", "/admin/profile"], ["/admin/home", "Home page", "/admin/profile"], ["/admin/products", "Shop products", "/admin/profile"], ["/admin/orders", "Shop orders", "/admin/profile"], ["/admin/payments", "Payments", "/admin/profile"],
+  ["/admin/profile", "Profile"], ["/admin/events", "Events", "/admin/profile"], ["/admin/home", "Home page", "/admin/profile"], ["/admin/services", "Price list", "/admin/profile"], ["/admin/products", "Shop products", "/admin/profile"], ["/admin/orders", "Shop orders", "/admin/profile"], ["/admin/payments", "Payments", "/admin/profile"],
   ["/admin/emails", "Email", "/admin/profile"], ["/admin/users", "Admin users", "/admin/profile"], ["/admin/changelog", "Change log", "/admin/profile"],
   ["/admin/attendees", "Attendees"], ["/admin/scanner", "QR Scanner"], ["/admin/tracker", "Attendance"], ["/admin", "Dashboard"],
 ];

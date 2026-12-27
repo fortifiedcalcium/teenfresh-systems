@@ -10,6 +10,7 @@ export const IconHome = outline(`<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9
 export const IconCalendar = outline(`<rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" />`);
 export const IconBag = outline(`<path d="M5 8h14l-1 12H6Z" /><path d="M9 8V7a3 3 0 0 1 6 0v1" />`);
 export const IconCart = outline(`<circle cx="9" cy="20" r="1.5" /><circle cx="18" cy="20" r="1.5" /><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6" />`);
+export const IconTag = outline(`<path d="M12.600 2.600A2 2 0 0 0 11.200 2H4a2 2 0 0 0-2 2v7.200a2 2 0 0 0 .6 1.400l8.700 8.700a2.400 2.400 0 0 0 3.400 0l6.600-6.600a2.400 2.400 0 0 0 0-3.400Z" /><path d="M7.500 7.500h.01" />`);
 export const IconTicket = outline(`<path d="M2 9a3 3 0 0 1 0 6v2a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a3 3 0 0 1 0-6V7a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1Z" /><path d="M13 6v12" stroke-dasharray="2 3" />`);
 export const IconDashboard = outline(`<rect x="3" y="3" width="7" height="9" rx="1" /><rect x="14" y="3" width="7" height="5" rx="1" /><rect x="14" y="12" width="7" height="9" rx="1" /><rect x="3" y="16" width="7" height="5" rx="1" />`);
 export const IconWallet = outline(`<path d="M19 7V5a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />`);

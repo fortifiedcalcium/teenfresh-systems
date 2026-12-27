@@ -13,6 +13,7 @@ const SOCIALS = [
 ];
 const { user, isAdmin, signOut } = useAuth();
 const { count } = useCart();
+const { data: priceList } = usePriceList();   // the Services link shows only while the price list is published
 const toast = useToast();
 const route = useRoute();
 const keyboardOpen = useKeyboardOpen();
@@ -38,6 +39,7 @@ onBeforeUnmount(() => stopUnlock());
         <div class="hidden items-center gap-1 md:flex">
           <NuxtLink to="/" exact class="pill-link"><IconCalendar />Events</NuxtLink>
           <NuxtLink v-if="SHOP_ENABLED" to="/shop" class="pill-link"><IconBag />Shop</NuxtLink>
+          <NuxtLink v-if="priceList" to="/services" class="pill-link"><IconTag />Services</NuxtLink>
           <NuxtLink v-if="SHOP_ENABLED" to="/cart" class="pill-link"><IconCart />Cart<span v-if="count > 0" aria-hidden="true">({{ count }})</span><span v-if="count > 0" class="sr-only">, {{ count }} items</span></NuxtLink>
           <AccountMenu v-if="user" :is-admin="isAdmin" :shop="SHOP_ENABLED" :todos="todos" :unseen="unseen" @open-todos="markAllSeen" @sign-out="signOut" />
           <template v-else>
@@ -58,6 +60,7 @@ onBeforeUnmount(() => stopUnlock());
       <ul>
         <li><NuxtLink to="/" exact class="public-nav-item"><IconCalendar /><span class="public-nav-item__label">Events</span></NuxtLink></li>
         <li v-if="SHOP_ENABLED"><NuxtLink to="/shop" class="public-nav-item"><IconBag /><span class="public-nav-item__label">Shop</span></NuxtLink></li>
+        <li v-if="priceList"><NuxtLink to="/services" class="public-nav-item"><IconTag /><span class="public-nav-item__label">Services</span></NuxtLink></li>
         <li v-if="SHOP_ENABLED"><NuxtLink to="/cart" class="public-nav-item relative"><IconCart /><span class="public-nav-item__label">Cart</span><span v-if="count > 0" aria-hidden="true" class="notif-badge">{{ count }}</span><span v-if="count > 0" class="sr-only">, {{ count }} items</span></NuxtLink></li>
         <li v-if="user"><AccountMenu above :is-admin="isAdmin" :shop="SHOP_ENABLED" :todos="todos" :unseen="unseen" @open-todos="markAllSeen" @sign-out="signOut" /></li>
         <li v-else><NuxtLink to="/login" class="public-nav-item"><IconLogIn /><span class="public-nav-item__label">Sign in</span></NuxtLink></li>
