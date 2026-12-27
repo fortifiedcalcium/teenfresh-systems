@@ -8,7 +8,7 @@ const ROUTES = [
   ["guest", "/forgot-password", "Forgot your password?"], ["guest", "/reset-password", "Link expired"],
   ["user", "/events/e1/register", "Register"], ["user", "/events/e3/register", "Register"], ["user", "/my-registrations", "My registrations"], ["user", "/my-ticket/r1", "My ticket"],
   ["admin", "/admin", "Dashboard"], ["admin", "/admin/events", "Events"], ["admin", "/admin/payments", "Payments"], ["admin", "/admin/attendees", "Attendees"],
-  ["admin", "/admin/scanner", "QR Scanner"], ["admin", "/admin/tracker", "Attendance"], ["admin", "/admin/emails", "Email"], ["admin", "/admin/users", "Admin users"],
+  ["admin", "/admin/scanner", "QR Scanner"], ["admin", "/admin/tracker", "Attendance"], ["admin", "/admin/emails", "Email"], ["admin", "/admin/users", "Admin users"], ["admin", "/admin/services", "Price list"],
 ];
 
 test.describe("axe: wcag2a / wcag2aa / wcag21aa / wcag22aa on every route", () => {
@@ -211,7 +211,7 @@ test.describe("WCAG behaviours", () => {
   });
 
   test("reflow at 320 CSS px: no horizontal page scroll", async ({ page, as }) => {
-    for (const [who, path] of [[null, "/"], [null, "/services"], [null, "/login"], ["user", "/events/e1/register"], ["admin", "/admin"], ["admin", "/admin/attendees"], ["admin", "/admin/scanner"]]) {
+    for (const [who, path] of [[null, "/"], [null, "/services"], [null, "/login"], ["user", "/events/e1/register"], ["admin", "/admin"], ["admin", "/admin/attendees"], ["admin", "/admin/scanner"], ["admin", "/admin/services"]]) {
       await page.unrouteAll({ behavior: "ignoreErrors" });
       await as(who);
       await page.setViewportSize({ width: 320, height: 640 });

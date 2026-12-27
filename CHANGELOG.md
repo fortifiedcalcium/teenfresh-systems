@@ -6,11 +6,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 
 ## [2.17.0] - 2026-12-27
 
-No migration.
+Run migration `039_service_prices.sql` first. Until it has run, the site works as before and has no price list.
 
 ### Added
-- **A price list page, `/services`** ("Services" in the menu): three packages drawn as tickets with the price on the stub, add-ons, what is not included, and a link to message Teenfresh on Facebook. The words and prices are in `lib/services.ts`.
-- **The prices are samples for now, so the page is hidden on the live site.** It shows on staging, marked "Sample prices" and hidden from search engines. Set `SAMPLE_PRICES` to false in `lib/services.ts` once the real prices are in, and it goes live with the next deploy.
+- **A price list page, `/services`**: packages drawn as tickets with the price on the stub, add-ons, what is not included, and a link to message Teenfresh on Facebook.
+- **Admin > Events > Price list** edits it: add, remove and reorder packages, change what is included, the prices and the add-ons, with a preview. Changes show straight away.
+- **It starts hidden.** The page, its "Services" menu link and its sitemap entry appear only when an admin ticks "Show the Services page", and the database refuses that until every package and add-on has a price.
 
 ### Changed
 - **On a tablet the top menu shows words without icons**, so the new link fits on one row.

@@ -49,7 +49,7 @@ test("an event or product that does not exist is a real 404 (with the friendly p
 
 test("sitemap.xml lists the pages by slug, and robots.txt points to it and hides the private areas", async ({ request }) => {
   const sitemap = await (await get(request, "/sitemap.xml")).text();
-  for (const loc of ["https://teenfresh.pages.dev/", "https://teenfresh.pages.dev/shop", "https://teenfresh.pages.dev/events/ivemon-odd-platinum", "https://teenfresh.pages.dev/shop/orbital"]) expect(sitemap).toContain(`<loc>${loc}</loc>`);
+  for (const loc of ["https://teenfresh.pages.dev/", "https://teenfresh.pages.dev/shop", "https://teenfresh.pages.dev/services", "https://teenfresh.pages.dev/events/ivemon-odd-platinum", "https://teenfresh.pages.dev/shop/orbital"]) expect(sitemap).toContain(`<loc>${loc}</loc>`);
   const robots = await (await get(request, "/robots.txt")).text();
   expect(robots).toContain("Sitemap: https://teenfresh.pages.dev/sitemap.xml");
   expect(robots).toContain("Disallow: /admin");
