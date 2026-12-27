@@ -4,7 +4,7 @@ import { PNG } from "pngjs";
 
 const ROUTES = [
   ["guest", "/", "IVE's Kim Gaeul Cupsleeve Event hosted by Teenfresh"], ["guest", "/login", "Sign in"], ["guest", "/register", "Create an account"],
-  ["guest", "/events/ivemon-odd-platinum", "IVEMON: ODD PLATINUM Cupsleeve Event"], ["guest", "/shop", "Teenfresh's products"], ["guest", "/shop/orbital", "ÖRBITAL"], ["guest", "/shop/light-stick", "Light stick"],
+  ["guest", "/events/ivemon-odd-platinum", "IVEMON: ODD PLATINUM Cupsleeve Event"], ["guest", "/shop", "Teenfresh's products"], ["guest", "/services", "Event services"], ["guest", "/shop/orbital", "ÖRBITAL"], ["guest", "/shop/light-stick", "Light stick"],
   ["guest", "/forgot-password", "Forgot your password?"], ["guest", "/reset-password", "Link expired"],
   ["user", "/events/e1/register", "Register"], ["user", "/events/e3/register", "Register"], ["user", "/my-registrations", "My registrations"], ["user", "/my-ticket/r1", "My ticket"],
   ["admin", "/admin", "Dashboard"], ["admin", "/admin/events", "Events"], ["admin", "/admin/payments", "Payments"], ["admin", "/admin/attendees", "Attendees"],
@@ -211,7 +211,7 @@ test.describe("WCAG behaviours", () => {
   });
 
   test("reflow at 320 CSS px: no horizontal page scroll", async ({ page, as }) => {
-    for (const [who, path] of [[null, "/"], [null, "/login"], ["user", "/events/e1/register"], ["admin", "/admin"], ["admin", "/admin/attendees"], ["admin", "/admin/scanner"]]) {
+    for (const [who, path] of [[null, "/"], [null, "/services"], [null, "/login"], ["user", "/events/e1/register"], ["admin", "/admin"], ["admin", "/admin/attendees"], ["admin", "/admin/scanner"]]) {
       await page.unrouteAll({ behavior: "ignoreErrors" });
       await as(who);
       await page.setViewportSize({ width: 320, height: 640 });

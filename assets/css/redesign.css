@@ -291,3 +291,12 @@ fieldset.card-soft > legend + * { clear: both; }
    bottom of the top bar instead of over its buttons. */
 @media (max-width: 767px) { .xmas__snow { z-index: -1; } }
 @media (max-width: 1023px) { body:has(header.admin-surface) .xmas__lights { top: calc(var(--topbar-h) + var(--safe-top)); } body:has(header.admin-surface) :is(.xmas__lights, .xmas__unit) { height: 1rem; } }
+
+/* Price list: each package is a ticket, with the price on its stub (beside it on a wide screen, under it on a phone) */
+.svc { display: flex; flex-direction: column; filter: drop-shadow(0 6px 14px color-mix(in srgb, var(--ink) 14%, transparent)); }
+.svc__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1.25rem; padding: 1.5rem; background: var(--white); border-radius: 1.5rem; }
+.svc__price { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem; padding: 1.25rem; border-radius: 1.5rem; text-align: center; }
+@media (min-width: 768px) { .svc { flex-direction: row; } .svc__body { padding: 1.75rem 2rem; } .svc__price { flex: 0 0 15rem; } }
+/* Tablet: the menu keeps its words and drops the icons, so the logo is not squashed and no label wraps */
+.pill-nav img { flex-shrink: 0; max-width: none; }
+@media (min-width: 768px) and (max-width: 1023px) { .pill-nav :is(.pill-link, .bbtn) { white-space: nowrap; } .pill-nav :is(.pill-link, .bbtn) > svg { display: none; } }
