@@ -32,3 +32,13 @@ test("checkout: summary of the order, GCash details, and the place-order button"
   await page.waitForLoadState("networkidle");
   const v = await scan(page); expect(v, formatViolations(v)).toEqual([]);
 });
+
+for (const width of [320, 360, 390, 430]) {
+  test(`cart at ${width}px: the product name keeps its words whole beside the picture`, async ({ page, as }) => {
+    await as(null); await withCart(page); await page.setViewportSize({ width, height: 844 });
+    await page.goto("/cart");
+    const name = page.getByRole("heading", { level: 2, name: "ÖRBITAL" });
+    await expect(name).toBeVisible();
+    expect((await name.boundingBox()).height, "one line, not one letter per line").toBeLessThan(32);
+  });
+}
